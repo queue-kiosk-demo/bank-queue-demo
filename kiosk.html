@@ -124,27 +124,33 @@
   .blk-purpose { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   .tiles {
     flex: 1; display: grid; gap: 10px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: minmax(108px, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(78px, 1fr);
   }
   .tile {
     position: relative; border-radius: 22px; border: 1.5px solid var(--line); background: var(--surface);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    font-size: 16px; font-weight: 800; color: var(--ink); padding: 8px 6px 10px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 12px; overflow: hidden;
+    color: var(--ink); padding: 10px 12px; text-align: left; white-space: normal;
     transition: transform .08s, background .15s, border-color .15s, box-shadow .15s;
     animation: tileIn .45s cubic-bezier(.2,1.2,.4,1) backwards;
     animation-delay: calc(var(--i) * 60ms + 80ms);
   }
   .tile:active { transform: scale(.95); }
-  .art { height: 62px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-  .art img {
-    max-height: 100%; max-width: 92%; transform-origin: 50% 100%;
-    animation: breathe 2.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 280ms);
-  }
+  /* 업무가 먼저 읽히도록: 큰 아이콘 + 큰 이름 + 쉬운 말 설명. 캐릭터는 구석 장식 */
+  .ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--yellow-soft); display: grid; place-items: center; transition: background .15s; }
+  .ico svg { width: 34px; height: 34px; stroke: var(--ink); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ico svg text { stroke: none; fill: var(--ink); font-weight: 900; font-family: inherit; }
+  .ico svg .f { fill: var(--ink); stroke: none; }
+  .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .txt b { font-size: 19px; font-weight: 800; line-height: 1.2; word-break: keep-all; }
+  .txt small { font-size: 13px; font-weight: 600; color: #6B645A; line-height: 1.25; word-break: keep-all; }
+  .buddy { display: none; position: absolute; right: 8px; bottom: -16px; height: 62px; width: auto; pointer-events: none; transform-origin: 50% 100%;
+    animation: breathe 2.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 280ms); }
   .tile.on { background: var(--yellow-soft); border-color: var(--yellow); border-width: 2px; box-shadow: 0 6px 18px rgba(242,174,0,.22); }
-  .tile.on .art img { animation: hop .6s ease, sway 1.1s .6s ease-in-out infinite alternate; }
+  .tile.on .ico { background: var(--yellow); }
+  .tile.on .buddy { animation: hop .6s ease, sway 1.1s .6s ease-in-out infinite alternate; }
   .tick {
-    position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%;
+    position: absolute; top: 6px; left: 6px; width: 22px; height: 22px; border-radius: 50%; z-index: 1;
     background: var(--ink); display: grid; place-items: center; opacity: 0; transform: scale(.4); transition: all .2s cubic-bezier(.2,1.6,.4,1);
   }
   .tick svg { width: 12px; height: 12px; stroke: var(--yellow); stroke-width: 3.5; fill: none; }
@@ -247,10 +253,15 @@
     .pbtn { height: 84px; font-size: 30px; border-radius: 20px; }
     .more { height: 72px; } .round { width: 58px; height: 58px; } .more-val { font-size: 28px; }
     .blk-purpose { flex: none; }
-    .tiles { flex: none; gap: 14px; grid-auto-rows: 210px; }
-    .tile { font-size: 21px; gap: 12px; border-radius: 28px; }
-    .art { height: 118px; }
-    .tick { top: 14px; right: 14px; width: 28px; height: 28px; }
+    .tiles { flex: none; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 236px; }
+    .tile { flex-direction: column; justify-content: flex-start; text-align: center; gap: 12px; border-radius: 28px; padding: 22px 12px 0; }
+    .ico { width: 92px; height: 92px; border-radius: 28px; }
+    .ico svg { width: 58px; height: 58px; }
+    .txt { align-items: center; gap: 6px; }
+    .txt b { font-size: 28px; }
+    .txt small { font-size: 17px; }
+    .buddy { display: block; }
+    .tick { top: 14px; left: auto; right: 14px; width: 28px; height: 28px; }
     .tick svg { width: 15px; height: 15px; }
     .cta-wrap { padding: 20px 32px calc(24px + var(--safe-b)); }
     .cta { height: 78px; font-size: 23px; border-radius: 22px; }
@@ -265,14 +276,17 @@
     .people { grid-template-columns: repeat(3, 1fr); }
     .pbtn { height: 80px; }
     .blk-purpose { flex: 1; }
-    .tiles { flex: 1; grid-auto-rows: minmax(170px, 1fr); }
+    .tiles { flex: 1; grid-auto-rows: minmax(236px, 1fr); }
+    .tile { justify-content: center; padding-bottom: 40px; }
+    .buddy { height: 72px; }
     .cta-row { max-width: 1176px; }
   }
   @media (max-width: 359px) {
     :root { --ch: 50px; }
     .bubble { font-size: 13px; padding: 9px 11px; }
     .pbtn { font-size: 19px; }
-    .tile { font-size: 15px; }
+    .txt b { font-size: 17px; }
+    .ico { width: 44px; height: 44px; }
   }
 
   /* ── 대기(어트랙트) 화면 ── */
@@ -415,7 +429,7 @@
   .stepper { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 16px; padding: 6px; }
   .stepper .round { background: var(--surface); }
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .chip { height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-size: 15px; }
+  .chip { height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-size: 15px; padding: 0 4px; }
   .chip.on { background: var(--yellow); border-color: var(--yellow); }
   .sheet-foot { display: flex; gap: 8px; margin-top: 8px; }
   .sheet-foot .btn { flex: 1; }
@@ -489,12 +503,12 @@
     <section class="blk-purpose">
       <h2 class="lbl">업무</h2>
       <div class="tiles" id="tiles">
-        <button class="tile" style="--i:0" data-p="입출금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="art"><img data-img="br_thumb" alt=""></span>입출금</button>
-        <button class="tile" style="--i:1" data-p="예금·적금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="art"><img data-img="b_hearts" alt=""></span>예적금</button>
-        <button class="tile" style="--i:2" data-p="대출 상담"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="art"><img data-img="l_flower" alt=""></span>대출</button>
-        <button class="tile" style="--i:3" data-p="카드"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="art"><img data-img="r_thumb" alt=""></span>카드</button>
-        <button class="tile" style="--i:4" data-p="외환·송금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="art"><img data-img="d_cape" alt=""></span>외환</button>
-        <button class="tile" style="--i:5" data-p="기타"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="art"><img data-img="r_q" alt=""></span>기타</button>
+        <button class="tile" style="--i:0" data-p="입출금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="24" rx="4"/><circle cx="24" cy="24" r="8"/><text x="24" y="28.5" text-anchor="middle" font-size="11">₩</text></svg></span><span class="txt"><b>입출금</b><small>돈 넣기 · 찾기</small></span><img class="buddy" data-img="br_thumb" alt=""></button>
+        <button class="tile" style="--i:1" data-p="예금·적금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 48 48"><ellipse cx="23" cy="28" rx="14" ry="10.5"/><path d="M15 19.500l-2-6 7 3.500M37 25.500h4v6h-4M16 37.500v4M29 37.500v4M20 20h7M9 27c-3.500 0-3.500-4.500 0-4.500"/><circle class="f" cx="31" cy="25.500" r="1.500"/><circle cx="24" cy="8.500" r="4.500"/></svg></span><span class="txt"><b>예금·적금</b><small>통장 만들기 · 저축</small></span><img class="buddy" data-img="b_hearts" alt=""></button>
+        <button class="tile" style="--i:2" data-p="대출 상담"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 48 48"><path d="M18.500 14l-3.500-7h18l-3.500 7"/><path d="M18.500 14C10 20 7.500 27.500 7.500 33c0 6 4.500 8 16.500 8s16.500-2 16.500-8c0-5.500-2.500-13-11-19z"/><text x="24" y="33.5" text-anchor="middle" font-size="14">₩</text></svg></span><span class="txt"><b>대출</b><small>돈 빌리기 상담</small></span><img class="buddy" data-img="l_flower" alt=""></button>
+        <button class="tile" style="--i:3" data-p="카드"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 48 48"><rect x="4.500" y="10.500" width="39" height="27" rx="4.500"/><path d="M4.500 19.500h39" stroke-width="5"/><path d="M11 30h10"/></svg></span><span class="txt"><b>카드</b><small>발급 · 분실 신고</small></span><img class="buddy" data-img="r_thumb" alt=""></button>
+        <button class="tile" style="--i:4" data-p="외환·송금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16.500"/><ellipse cx="24" cy="24" rx="7" ry="16.500"/><path d="M7.500 24h33M10.500 15h27M10.500 33h27"/></svg></span><span class="txt"><b>환전·송금</b><small>외국 돈 · 해외 송금</small></span><img class="buddy" data-img="d_cape" alt=""></button>
+        <button class="tile" style="--i:5" data-p="기타"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16.500"/><circle class="f" cx="16" cy="24" r="2.300"/><circle class="f" cx="24" cy="24" r="2.300"/><circle class="f" cx="32" cy="24" r="2.300"/></svg></span><span class="txt"><b>기타</b><small>그 밖의 업무</small></span><img class="buddy" data-img="r_q" alt=""></button>
       </div>
       <div class="etc" id="etc">
         <input class="input" id="purposeEtc" placeholder="내용 입력 (선택)" maxlength="40" enterkeyhint="done">
@@ -605,10 +619,10 @@
       <p class="sheet-label">업무</p>
       <div class="chips" id="eChips">
         <button class="chip" data-p="입출금">입출금</button>
-        <button class="chip" data-p="예금·적금">예적금</button>
+        <button class="chip" data-p="예금·적금">예금·적금</button>
         <button class="chip" data-p="대출 상담">대출</button>
         <button class="chip" data-p="카드">카드</button>
-        <button class="chip" data-p="외환·송금">외환</button>
+        <button class="chip" data-p="외환·송금">환전·송금</button>
         <button class="chip" data-p="기타">기타</button>
       </div>
       <div class="etc" id="eEtc">
@@ -688,7 +702,7 @@ const IMG = {
   const ui = Object.assign({ view: 'kiosk', filter: 'all' }, load(KEY_UI, {}));
   const saveUi = () => save(KEY_UI, ui);
 
-  const SHORT = { '예금·적금': '예적금', '대출 상담': '대출', '외환·송금': '외환' };
+  const SHORT = { '대출 상담': '대출', '외환·송금': '환전·송금' };
   const purposeText = (e) => e.purpose === '기타' ? (e.purposeEtc ? `기타 · ${e.purposeEtc}` : '기타') : e.purpose;
   const todayList = () => entries.filter((e) => e.date === dateKey()).sort((a, b) => a.no - b.no);
   const nextNo = () => todayList().reduce((m, e) => Math.max(m, e.no), 0) + 1;
