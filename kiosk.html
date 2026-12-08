@@ -1,3 +1,39 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=./"><title>대기 접수 키오스크</title></head>
-<body><a href="./">시안 선택 화면으로 이동</a></body></html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대기 접수 키오스크 · 시안 선택</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100dvh; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #F4F5F7; color: #191B20; letter-spacing: -0.02em; }
+  main { max-width: 720px; margin: 0 auto; padding: 36px 18px 48px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; }
+  p.sub { margin: 8px 0 24px; font-size: 15px; color: #6B7280; }
+  a.item { display: flex; align-items: center; gap: 16px; padding: 18px; margin-bottom: 12px; border-radius: 18px; text-decoration: none; color: inherit; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  a.item:active { transform: scale(.98); }
+  .sw { flex: none; width: 60px; height: 60px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+  .t b { display: block; font-size: 19px; font-weight: 800; }
+  .t span { display: block; margin-top: 3px; font-size: 14px; color: #6B7280; line-height: 1.4; word-break: keep-all; }
+  .arrow { margin-left: auto; font-size: 22px; color: #B5BAC4; }
+  .s1 { background: #FFBC00; color: #111; }
+  .s2 { background: #111; color: #FFBC00; }
+  .s3 { background: linear-gradient(135deg, #151D2E, #5CE1FF); color: #fff; }
+  .s4 { background: radial-gradient(circle at 50% 110%, #FFA02E, #D4380D 45%, #1E0605); color: #FFF1D6; }
+  .s5 { background: linear-gradient(125deg, #FF2D95, #7B2DFF 60%, #00B8FF); color: #FFE600; font-style: italic; }
+  footer { margin-top: 22px; font-size: 13px; color: #8B92A0; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>대기 접수 키오스크</h1>
+  <p class="sub">보고 싶은 시안을 눌러 주세요. 기능은 모두 같고 화면 스타일만 다릅니다.</p>
+  <a class="item" href="kiosk1.html"><span class="sw s1">1</span><span class="t"><b>시안 1 · 기본</b><span>흰 바탕에 노란 강조. 익숙한 은행 화면</span></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk2.html"><span class="sw s2">2</span><span class="t"><b>시안 2 · 모던</b><span>한 화면에 한 가지만 묻는 2단계 방식</span></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk3.html"><span class="sw s3">3</span><span class="t"><b>시안 3 · 게임</b><span>어두운 바탕, 빛나는 카드와 화려한 움직임</span></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk4.html"><span class="sw s4">4</span><span class="t"><b>시안 4 · 지옥</b><span>불길과 불티가 타오르는 다크 판타지</span></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk5.html"><span class="sw s5">5</span><span class="t"><b>시안 5 · 격투</b><span>그래피티 색감과 기울어진 글자의 격투 게임풍</span></span><span class="arrow">›</span></a>
+  <footer>접수 내용은 이 기기 브라우저에만 저장되며, 다섯 시안이 같은 접수 목록을 함께 씁니다.</footer>
+</main>
+</body>
+</html>
