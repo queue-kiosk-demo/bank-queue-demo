@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대기 접수 시안</title>
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #F7F6F3; color: #26221D;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; padding: 24px; box-sizing: border-box; }
+  .wrap { width: 100%; max-width: 640px; }
+  h1 { font-size: 24px; margin: 0 0 6px; color: #3D372F; }
+  p { margin: 0 0 24px; color: #8C867B; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  a { display: block; text-decoration: none; color: inherit; background: #fff; border-radius: 18px; padding: 22px;
+    box-shadow: 0 2px 12px rgba(61,55,47,.08); border-top: 6px solid #FFBC00; }
+  a b { display: block; font-size: 19px; color: #3D372F; margin-bottom: 6px; }
+  a span { font-size: 14px; color: #8C867B; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>대기 접수 시안</h1>
+    <p>입력 내용은 이 기기 브라우저에만 저장됩니다. 두 화면은 같은 데이터를 함께 씁니다.</p>
+    <div class="grid">
+      <a href="kiosk.html"><b>고객용 접수 (모바일·태블릿)</b><span>인원과 업무만 눌러서 번호표 받기 · 현황 탭 포함</span></a>
+      <a href="web.html"><b>안내 데스크용 (PC)</b><span>접수·목록·처리 완료·CSV 내보내기를 한 화면에서</span></a>
+    </div>
+  </div>
+</body>
+</html>
