@@ -12,10 +12,15 @@
   p.sub { margin: 8px 0 24px; font-size: 15px; color: #6B7280; }
   a.item { display: flex; align-items: center; gap: 16px; padding: 18px; margin-bottom: 12px; border-radius: 18px; text-decoration: none; color: inherit; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
   a.item:active { transform: scale(.98); }
-  .sw { flex: none; width: 60px; height: 60px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; font-weight: 900; background: #FFBC00; color: #111; }
+  .sw { flex: none; width: 60px; height: 60px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
   .t b { display: block; font-size: 19px; font-weight: 800; }
   .t span { display: block; margin-top: 3px; font-size: 14px; color: #6B7280; line-height: 1.4; word-break: keep-all; }
   .arrow { margin-left: auto; font-size: 22px; color: #B5BAC4; }
+  .s1 { background: #FFBC00; color: #111; }
+  .s2 { background: #111; color: #FFBC00; }
+  .s3 { background: linear-gradient(135deg, #151D2E, #5CE1FF); color: #fff; }
+  .s4 { background: radial-gradient(circle at 50% 110%, #B3130B, #3A0505 55%, #040202); color: #E8DCD0; font-family: "AppleMyungjo", "Batang", serif; }
+  .s5 { background: linear-gradient(125deg, #FF2D95, #7B2DFF 60%, #00B8FF); color: #FFE600; font-style: italic; }
   footer { margin-top: 22px; font-size: 13px; color: #8B92A0; line-height: 1.6; }
 </style>
 </head>
@@ -23,11 +28,11 @@
 <main>
   <h1>대기 접수 키오스크</h1>
   <p class="sub">보고 싶은 시안을 눌러 주세요.</p>
-  <a class="item" href="kiosk1.html"><span class="sw">1</span><span class="t"><b>시안 1</b></span><span class="arrow">›</span></a>
-  <a class="item" href="kiosk2.html"><span class="sw">2</span><span class="t"><b>시안 2</b></span><span class="arrow">›</span></a>
-  <a class="item" href="kiosk3.html"><span class="sw">3</span><span class="t"><b>시안 3</b></span><span class="arrow">›</span></a>
-  <a class="item" href="kiosk4.html"><span class="sw">4</span><span class="t"><b>시안 4</b></span><span class="arrow">›</span></a>
-  <a class="item" href="kiosk5.html"><span class="sw">5</span><span class="t"><b>시안 5</b></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk1.html"><span class="sw s1">1</span><span class="t"><b>시안 1</b></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk2.html"><span class="sw s2">2</span><span class="t"><b>시안 2</b></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk3.html"><span class="sw s3">3</span><span class="t"><b>시안 3</b></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk4.html"><span class="sw s4">4</span><span class="t"><b>시안 4</b></span><span class="arrow">›</span></a>
+  <a class="item" href="kiosk5.html"><span class="sw s5">5</span><span class="t"><b>시안 5</b></span><span class="arrow">›</span></a>
   <footer>접수 내용은 이 기기 브라우저에만 저장되며, 다섯 시안이 같은 접수 목록을 함께 씁니다.</footer>
 </main>
 </body>

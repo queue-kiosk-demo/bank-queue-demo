@@ -1183,7 +1183,7 @@ const IMG = {
   renderView();
   renderAll();
   // 입력하던 내용이 남아 있으면 그대로 이어서, 아니면 대기 화면부터
-  if (ui.view === 'kiosk' && !st.purpose && !peopleTouched) showAttract(); else armIdle();
+  if (ui.view === 'kiosk') showAttract(); else armIdle();
 })();
 </script>
 </body>
