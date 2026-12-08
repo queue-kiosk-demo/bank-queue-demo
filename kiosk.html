@@ -4,296 +4,265 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FFBC00">
+<meta name="theme-color" content="#FFFFFF">
 <title>대기 접수</title>
 <style>
   :root {
     --yellow: #FFBC00;
-    --yellow-soft: #FFF4D1;
-    --yellow-deep: #E5A800;
+    --yellow-soft: #FFF7DC;
+    --yellow-deep: #F2AE00;
+    --ink: #2B2722;
+    --ink-2: #4A443C;
     --brown: #60584C;
-    --brown-dark: #3D372F;
-    --gray-1: #F7F6F3;
-    --gray-2: #ECEAE5;
-    --gray-3: #D6D3CC;
-    --gray-5: #8C867B;
-    --text: #26221D;
+    --muted: #9A948A;
+    --line: #E7E4DE;
+    --bg: #F4F3EF;
+    --surface: #FFFFFF;
     --green: #2E8B57;
     --red: #D9443A;
-    --shadow: 0 2px 12px rgba(61, 55, 47, .08);
+    --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
-    background: var(--gray-1);
-    color: var(--text);
-    font-size: 16px;
+    background: var(--bg); color: var(--ink);
     -webkit-font-smoothing: antialiased;
-    display: flex; flex-direction: column;
-    min-height: 100dvh;
+    display: flex; flex-direction: column; min-height: 100dvh;
+    letter-spacing: -0.02em;
   }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; white-space: nowrap; }
+  svg { display: block; }
 
   /* ── 헤더 ── */
-  header {
-    background: var(--yellow);
-    padding: 0 20px;
-    padding-top: env(safe-area-inset-top, 0px);
-    min-height: 64px;
-    display: flex; align-items: center; gap: 12px;
+  .top {
+    background: var(--surface);
+    padding: calc(10px + var(--safe-t)) 16px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--line);
     position: sticky; top: 0; z-index: 5;
   }
-  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
-  .brand-ci { height: 32px; width: auto; display: block; background: #fff; box-sizing: content-box; padding: 4px 6px; border-radius: 10px; }
-  .brand.has-ci .brand-mark { display: none; }
-  @media (max-width: 640px) {
-    .brand-ci { height: 28px; padding: 3px 5px; }
-  }
+  .brand { display: flex; align-items: center; }
+  .brand-ci { height: 34px; width: auto; display: block; }
   .brand-mark {
-    width: 36px; height: 36px; border-radius: 10px; background: var(--brown);
-    display: grid; place-items: center; color: var(--yellow); font-weight: 800;
+    width: 36px; height: 36px; border-radius: 10px; background: var(--yellow);
+    display: grid; place-items: center; color: var(--ink); font-size: 17px; font-weight: 900;
   }
-  .brand-name { font-size: 18px; font-weight: 800; color: var(--brown-dark); letter-spacing: -.3px; }
-  .wait-pill {
-    background: var(--brown); color: #fff; border-radius: 999px; padding: 6px 14px;
-    font-size: 14px; font-weight: 700; white-space: nowrap;
+  .brand.has-ci .brand-mark { display: none; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .wait-chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+    background: var(--bg); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
   }
-  .wait-pill b { color: var(--yellow); font-size: 17px; margin: 0 2px; }
-  .clock { font-size: 20px; font-weight: 800; color: var(--brown-dark); font-variant-numeric: tabular-nums; }
-  .seg { display: inline-flex; background: rgba(61,55,47,.12); border-radius: 10px; padding: 3px; }
-  .seg button {
-    border: 0; background: transparent; height: 34px; padding: 0 14px; border-radius: 8px;
-    font-size: 14px; font-weight: 700; color: var(--brown);
+  .wait-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+  .wait-chip b { font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .icon-top {
+    width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; color: var(--muted);
+    display: grid; place-items: center;
   }
-  .seg button.on { background: #fff; color: var(--brown-dark); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .icon-top:active { background: var(--bg); }
+  .icon-top svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
 
-  .js-warn {
-    margin: 12px; padding: 14px 18px; border-radius: 12px;
-    background: #FDECEA; color: #8A2A22; font-size: 14px; line-height: 1.6;
-  }
+  .js-warn { margin: 12px; padding: 14px 16px; border-radius: 12px; background: #FDECEA; color: #8A2A22; font-size: 14px; line-height: 1.6; }
 
-  .view { flex: 1; display: none; }
+  .view { flex: 1; display: none; min-height: 0; }
   .view.on { display: flex; flex-direction: column; }
 
-  /* ── 고객 접수 화면 ── */
+  /* ── 키오스크 ── */
   .kiosk {
-    flex: 1;
-    width: 100%; max-width: 1200px; margin: 0 auto;
-    padding: 20px 16px 16px;
-    display: grid; gap: 16px;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    flex: 1; width: 100%; max-width: 920px; margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex; flex-direction: column; gap: 20px;
   }
-  .panel { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 20px; }
-  .q { margin: 0 0 16px; font-size: 20px; font-weight: 800; color: var(--brown-dark); display: flex; align-items: center; gap: 10px; letter-spacing: -.3px; }
-  .step {
-    width: 30px; height: 30px; border-radius: 50%; background: var(--yellow);
-    display: inline-grid; place-items: center; font-size: 15px; font-weight: 800; flex: none;
-  }
+  .lbl { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--muted); }
 
-  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .people { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
   .pbtn {
-    height: 76px; border-radius: 16px; border: 2px solid var(--gray-3); background: #fff;
-    font-size: 26px; font-weight: 800; color: var(--brown-dark);
+    height: 60px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface);
+    font-size: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums;
     transition: transform .08s, background .12s, border-color .12s;
   }
-  .pbtn small { font-size: 16px; font-weight: 700; margin-left: 2px; }
-  .pbtn:active { transform: scale(.96); }
-  .pbtn.on { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 4px 12px rgba(229,168,0,.35); }
-  .more-stepper { display: none; margin-top: 12px; align-items: center; gap: 12px; justify-content: center; }
-  .more-stepper.show { display: flex; }
-  .round {
-    width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--gray-3); background: var(--gray-1);
-    font-size: 28px; font-weight: 700; color: var(--brown);
-  }
-  .round:active { background: var(--gray-2); }
-  .more-value { min-width: 110px; text-align: center; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .more-value small { font-size: 18px; }
+  .pbtn:active { transform: scale(.95); }
+  .pbtn.on { background: var(--ink); border-color: var(--ink); color: var(--yellow); }
 
-  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .more { display: none; margin-top: 10px; height: 60px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; align-items: center; justify-content: space-between; padding: 0 6px; }
+  .more.show { display: flex; }
+  .round { width: 48px; height: 48px; border-radius: 12px; border: 0; background: var(--bg); display: grid; place-items: center; }
+  .round:active { background: var(--line); }
+  .round svg { width: 20px; height: 20px; stroke: var(--ink-2); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .more-val { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .blk-purpose { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .tiles {
+    flex: 1; display: grid; gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(104px, 1fr);
+  }
   .tile {
-    min-height: 108px; border-radius: 18px; border: 2px solid var(--gray-3); background: #fff;
+    position: relative; border-radius: 20px; border: 1.5px solid var(--line); background: var(--surface);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    font-size: 18px; font-weight: 800; color: var(--brown-dark); padding: 12px;
+    font-size: 16px; font-weight: 700; color: var(--ink); padding: 10px 6px;
     transition: transform .08s, background .12s, border-color .12s;
   }
-  .tile:active { transform: scale(.97); }
-  .tile svg { width: 36px; height: 36px; stroke: var(--brown); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .tile.on { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 4px 12px rgba(229,168,0,.35); }
-  .tile.on svg { stroke: var(--brown-dark); }
-  .etc-wrap { display: none; margin-top: 12px; }
-  .etc-wrap.show { display: block; }
-  .input {
-    width: 100%; height: 56px; padding: 0 16px; font-size: 17px;
-    border: 2px solid var(--gray-3); border-radius: 14px; background: #fff; outline: none;
+  .tile:active { transform: scale(.96); }
+  .ico { width: 52px; height: 52px; border-radius: 16px; background: var(--bg); display: grid; place-items: center; transition: background .12s; }
+  .ico svg { width: 28px; height: 28px; stroke: var(--ink-2); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tile.on { background: var(--yellow-soft); border-color: var(--yellow); border-width: 2px; }
+  .tile.on .ico { background: var(--yellow); }
+  .tile.on .ico svg { stroke: var(--ink); }
+  .tick {
+    position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--ink); display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: all .15s;
   }
-  .input:focus { border-color: var(--yellow-deep); box-shadow: 0 0 0 3px var(--yellow-soft); }
-  .hint { font-size: 13px; color: var(--gray-5); margin-top: 6px; }
+  .tick svg { width: 12px; height: 12px; stroke: var(--yellow); stroke-width: 3.5; fill: none; }
+  .tile.on .tick { opacity: 1; transform: scale(1); }
 
-  .submit-bar {
+  .etc { display: none; margin-top: 10px; }
+  .etc.show { display: block; }
+  .input {
+    width: 100%; height: 54px; padding: 0 16px; font-size: 16px;
+    border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); outline: none;
+  }
+  .input:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px var(--yellow-soft); }
+
+  .cta-wrap {
     position: sticky; bottom: 0; z-index: 4;
-    background: rgba(247,246,243,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    border-top: 1px solid var(--gray-2);
-    padding: 12px 16px calc(12px + var(--safe-b));
+    padding: 14px 16px calc(14px + var(--safe-b));
+    background: linear-gradient(to top, var(--bg) 70%, rgba(244,243,239,0));
   }
-  .submit-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
-  .summary { flex: 1; min-width: 0; }
-  .summary-label { font-size: 13px; color: var(--gray-5); font-weight: 600; }
-  .summary-text { font-size: 18px; font-weight: 800; color: var(--brown-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .summary-text.empty { color: var(--gray-5); font-weight: 600; font-size: 16px; }
-  .go {
-    height: 64px; padding: 0 28px; border-radius: 16px; border: 0;
-    background: var(--brown); color: #fff; font-size: 19px; font-weight: 800; white-space: nowrap;
-    transition: transform .08s, opacity .12s;
+  .cta {
+    display: block; width: 100%; max-width: 888px; margin: 0 auto; height: 64px; border: 0; border-radius: 18px;
+    background: var(--yellow); color: var(--ink); font-size: 19px; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(242,174,0,.35); transition: transform .08s, background .15s, color .15s, box-shadow .15s;
   }
-  .go:active { transform: scale(.97); }
-  .go:disabled { opacity: .35; }
+  .cta:active { transform: scale(.98); }
+  .cta:disabled { background: #E4E1DA; color: #ADA79C; box-shadow: none; }
 
   /* 태블릿 세로 */
   @media (min-width: 700px) {
-    .kiosk { padding: 28px 28px 20px; gap: 20px; }
-    .panel { padding: 28px; }
-    .q { font-size: 24px; }
-    .people { grid-template-columns: repeat(6, 1fr); }
-    .tiles { grid-template-columns: repeat(3, 1fr); }
-    .tile { min-height: 136px; font-size: 20px; }
-    .tile svg { width: 44px; height: 44px; }
-    .go { min-width: 260px; height: 72px; font-size: 21px; }
-    .submit-bar { padding-left: 28px; padding-right: 28px; }
+    .top { padding: calc(14px + var(--safe-t)) 28px 14px; }
+    .kiosk { padding: 32px 32px 0; gap: 32px; }
+    .lbl { font-size: 17px; margin-bottom: 14px; }
+    .people { gap: 12px; }
+    .pbtn { height: 84px; font-size: 30px; border-radius: 20px; }
+    .kiosk { justify-content: center; }
+    .blk-purpose { flex: none; }
+    .tiles { flex: none; gap: 14px; grid-auto-rows: 200px; }
+    .tile { font-size: 20px; gap: 14px; border-radius: 24px; }
+    .ico { width: 72px; height: 72px; border-radius: 22px; }
+    .ico svg { width: 38px; height: 38px; }
+    .cta-wrap { padding: 20px 32px calc(24px + var(--safe-b)); }
+    .cta { height: 76px; font-size: 22px; border-radius: 22px; }
   }
-  /* 태블릿 가로 · PC */
+  /* 태블릿 가로 */
   @media (min-width: 1000px) and (orientation: landscape) {
-    .kiosk { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .kiosk { max-width: 1240px; flex-direction: row; gap: 32px; align-items: stretch; }
+    .blk-people { width: 300px; flex: none; }
     .people { grid-template-columns: repeat(2, 1fr); }
-    .pbtn { height: 92px; font-size: 30px; }
-    .tiles { grid-template-columns: repeat(2, 1fr); }
-    .tile { min-height: 132px; }
+    .pbtn { height: 96px; font-size: 32px; }
+    .blk-purpose { flex: 1; }
+    .tiles { flex: 1; grid-auto-rows: minmax(150px, 1fr); }
+    .cta { max-width: 1176px; }
   }
-  @media (max-width: 420px) {
-    .brand-name { font-size: 16px; }
-    .clock { display: none; }
-    .go { padding: 0 20px; }
+  @media (max-width: 359px) {
+    .pbtn { font-size: 19px; }
+    .tile { font-size: 15px; }
+    .ico { width: 44px; height: 44px; }
   }
 
   /* ── 번호표 ── */
   .ticket-bg {
-    position: fixed; inset: 0; background: rgba(38,34,29,.6); z-index: 20;
-    display: none; align-items: center; justify-content: center; padding: 20px;
+    position: fixed; inset: 0; z-index: 20; background: rgba(43,39,34,.55);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 24px;
   }
   .ticket-bg.show { display: flex; animation: fade .15s; }
   .ticket {
-    width: 380px; max-width: 100%; background: #fff; border-radius: 28px; overflow: hidden;
-    text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); animation: pop .25s cubic-bezier(.2,1.4,.4,1);
+    width: 340px; max-width: 100%; background: var(--surface); border-radius: 28px; overflow: hidden; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,.25); animation: pop .28s cubic-bezier(.2,1.4,.4,1);
   }
-  .ticket-top { background: var(--yellow); padding: 28px 20px 24px; }
-  .ticket-label { font-size: 16px; font-weight: 700; color: var(--brown); }
-  .ticket-no { font-size: 92px; line-height: 1; font-weight: 900; color: var(--brown-dark); margin: 8px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
-  .ticket-time { font-size: 14px; color: var(--brown); font-weight: 600; }
-  .ticket-body { padding: 22px 24px 24px; }
-  .ticket-ahead { font-size: 20px; font-weight: 800; color: var(--brown-dark); }
-  .ticket-ahead b { color: var(--yellow-deep); font-size: 26px; }
-  .ticket-info { margin-top: 8px; color: var(--gray-5); font-size: 15px; }
-  .ticket-ok {
-    margin-top: 20px; width: 100%; height: 60px; border: 0; border-radius: 16px;
-    background: var(--brown); color: #fff; font-size: 18px; font-weight: 800;
-  }
+  .ticket-top { background: var(--yellow); padding: 26px 20px 22px; }
+  .ticket-label { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+  .ticket-no { font-size: 96px; line-height: 1; font-weight: 900; color: var(--ink); margin-top: 6px; font-variant-numeric: tabular-nums; letter-spacing: -3px; }
+  .ticket-body { padding: 22px 22px 22px; }
+  .ticket-ahead { font-size: 18px; font-weight: 700; color: var(--ink-2); }
+  .ticket-ahead b { font-size: 24px; color: var(--ink); }
+  .ticket-info { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  .ticket-ok { margin-top: 18px; width: 100%; height: 58px; border: 0; border-radius: 16px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 800; }
   @keyframes fade { from { opacity: 0; } }
   @keyframes pop { from { transform: scale(.85); opacity: 0; } }
 
-  /* ── 접수 현황(직원) 화면 ── */
-  .staff { width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px 16px calc(24px + var(--safe-b)); display: grid; gap: 16px; }
+  /* ── 접수 현황 ── */
+  .staff { width: 100%; max-width: 1000px; margin: 0 auto; padding: 16px 16px calc(24px + var(--safe-b)); display: grid; gap: 14px; align-content: start; }
+  .staff-title { margin: 4px 0 0; font-size: 22px; font-weight: 800; }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .stat { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; }
-  .stat.accent { background: var(--yellow); }
-  .stat-label { font-size: 13px; color: var(--gray-5); font-weight: 700; }
-  .stat.accent .stat-label { color: var(--brown); }
-  .stat-value { font-size: 28px; font-weight: 800; color: var(--brown-dark); font-variant-numeric: tabular-nums; margin-top: 2px; }
-  .stat-value small { font-size: 15px; color: var(--gray-5); font-weight: 600; margin-left: 2px; }
-  .card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); }
-  .card-head { padding: 18px 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .card-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--brown-dark); }
-  .card-body { padding: 12px 18px 18px; }
-  .tabs { display: inline-flex; background: var(--gray-1); border-radius: 10px; padding: 3px; }
-  .tab { border: 0; background: transparent; height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--gray-5); }
-  .tab.on { background: #fff; color: var(--brown-dark); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-
-  .row {
-    display: grid; grid-template-columns: 40px auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
-    padding: 14px 0; border-bottom: 1px solid var(--gray-2);
-  }
+  .stat { background: var(--surface); border-radius: 18px; padding: 14px 16px; border: 1px solid var(--line); }
+  .stat.accent { background: var(--yellow); border-color: var(--yellow); }
+  .stat-label { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .stat.accent .stat-label { color: var(--ink-2); }
+  .stat-value { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat-value small { font-size: 14px; color: var(--muted); font-weight: 600; margin-left: 2px; }
+  .stat.accent .stat-value small { color: var(--ink-2); }
+  .card { background: var(--surface); border-radius: 20px; border: 1px solid var(--line); }
+  .card-head { padding: 16px 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .card-title { margin: 0; font-size: 17px; font-weight: 800; }
+  .card-body { padding: 8px 18px 16px; }
+  .tabs { display: inline-flex; background: var(--bg); border-radius: 10px; padding: 3px; }
+  .tab { border: 0; background: transparent; height: 34px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .tab.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .row { display: grid; grid-template-columns: 40px auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .row:last-child { border-bottom: 0; }
-  .check {
-    width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--gray-3); background: #fff;
-    display: grid; place-items: center;
-  }
+  .check { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); display: grid; place-items: center; }
   .check svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 3; fill: none; opacity: 0; }
   .check.on { background: var(--green); border-color: var(--green); }
   .check.on svg { opacity: 1; }
-  .no-badge {
-    min-width: 56px; height: 40px; padding: 0 8px; border-radius: 10px; background: var(--yellow-soft);
-    display: grid; place-items: center; font-size: 18px; font-weight: 800; color: var(--brown-dark); font-variant-numeric: tabular-nums;
-  }
-  .row.done .no-badge { background: var(--gray-2); color: var(--gray-5); }
-  .row-purpose { font-weight: 800; font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
-  .row.done .row-purpose { color: var(--gray-5); }
-  .row-meta { font-size: 13px; color: var(--gray-5); margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .row-actions { display: flex; gap: 2px; }
-  .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--gray-5); display: grid; place-items: center; }
-  .icon-btn:active { background: var(--gray-2); }
-  .icon-btn.del:active { background: #FDECEA; color: var(--red); }
+  .no-badge { min-width: 56px; height: 40px; padding: 0 8px; border-radius: 10px; background: var(--yellow-soft); display: grid; place-items: center; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .row.done .no-badge { background: var(--bg); color: var(--muted); }
+  .row-purpose { font-weight: 700; font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
+  .row.done .row-purpose { color: var(--muted); }
+  .row-meta { font-size: 13px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .row-actions { display: flex; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .icon-btn:active { background: var(--bg); }
   .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
-  .empty { text-align: center; padding: 40px 0; color: var(--gray-5); }
-  .empty b { display: block; color: var(--brown); font-size: 16px; margin-bottom: 4px; }
-
-  .export { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .empty { text-align: center; padding: 36px 0; color: var(--muted); font-weight: 600; }
+  .export { display: flex; gap: 10px; flex-wrap: wrap; }
   .export .input { flex: 1; min-width: 150px; height: 52px; }
   .btn { height: 52px; padding: 0 20px; border-radius: 14px; border: 0; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .btn-dark { background: var(--brown); color: #fff; flex: 1; }
-  .btn-ghost { background: var(--gray-1); color: var(--brown); border: 2px solid var(--gray-3); }
-  .btn-primary { background: var(--yellow); color: var(--brown-dark); }
+  .btn-dark { background: var(--ink); color: #fff; flex: 1; }
+  .btn-ghost { background: var(--bg); color: var(--ink-2); }
+  .btn-primary { background: var(--yellow); color: var(--ink); }
   .btn-red { background: var(--red); color: #fff; }
-  .export-hint { width: 100%; font-size: 13px; color: var(--gray-5); }
-
+  .export-hint { width: 100%; font-size: 13px; color: var(--muted); }
   @media (min-width: 700px) {
-    .staff { padding: 28px 28px calc(28px + var(--safe-b)); gap: 20px; }
+    .staff { padding: 28px 28px calc(28px + var(--safe-b)); gap: 18px; }
     .stats { grid-template-columns: repeat(4, 1fr); }
-    .card-head { padding: 22px 24px 0; }
-    .card-body { padding: 14px 24px 22px; }
+    .card-head { padding: 20px 24px 0; }
+    .card-body { padding: 10px 24px 20px; }
   }
 
-  /* ── 모달 ── */
-  .backdrop {
-    position: fixed; inset: 0; background: rgba(38,34,29,.5); z-index: 15;
-    display: none; align-items: flex-end; justify-content: center;
-  }
+  /* ── 시트(수정·삭제) ── */
+  .backdrop { position: fixed; inset: 0; z-index: 15; background: rgba(43,39,34,.5); display: none; align-items: flex-end; justify-content: center; }
   .backdrop.show { display: flex; animation: fade .15s; }
-  .sheet {
-    width: 100%; max-width: 520px; background: #fff; border-radius: 24px 24px 0 0;
-    padding: 22px 20px calc(20px + var(--safe-b)); max-height: 92dvh; overflow: auto;
-  }
-  @media (min-width: 700px) {
-    .backdrop { align-items: center; }
-    .sheet { border-radius: 24px; padding: 26px; }
-  }
-  .sheet h3 { margin: 0 0 18px; font-size: 20px; font-weight: 800; color: var(--brown-dark); }
-  .sheet-label { font-size: 14px; font-weight: 700; color: var(--brown); margin: 0 0 8px; }
-  .sheet .field { margin-bottom: 18px; }
-  .stepper { display: flex; align-items: center; justify-content: space-between; background: var(--gray-1); border-radius: 16px; padding: 6px; }
-  .stepper .round { background: #fff; width: 52px; height: 52px; }
-  .stepper .more-value { font-size: 26px; }
+  .sheet { width: 100%; max-width: 520px; background: var(--surface); border-radius: 24px 24px 0 0; padding: 22px 20px calc(20px + var(--safe-b)); max-height: 92dvh; overflow: auto; }
+  @media (min-width: 700px) { .backdrop { align-items: center; } .sheet { border-radius: 24px; padding: 26px; } }
+  .sheet h3 { margin: 0 0 18px; font-size: 20px; font-weight: 800; }
+  .sheet-label { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
+  .field { margin-bottom: 18px; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 16px; padding: 6px; }
+  .stepper .round { background: var(--surface); }
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .chip { height: 52px; border-radius: 12px; border: 2px solid var(--gray-3); background: #fff; font-weight: 700; font-size: 15px; color: var(--brown-dark); }
+  .chip { height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-size: 15px; }
   .chip.on { background: var(--yellow); border-color: var(--yellow); }
   .sheet-foot { display: flex; gap: 8px; margin-top: 8px; }
   .sheet-foot .btn { flex: 1; }
   .confirm-text { font-size: 17px; line-height: 1.6; margin: 0 0 18px; }
 
   .toast {
-    position: fixed; left: 50%; bottom: calc(110px + var(--safe-b)); transform: translateX(-50%) translateY(16px);
-    background: var(--brown-dark); color: #fff; padding: 14px 22px; border-radius: 14px; font-weight: 700;
+    position: fixed; left: 50%; bottom: calc(100px + var(--safe-b)); transform: translateX(-50%) translateY(16px);
+    background: var(--ink); color: #fff; padding: 14px 22px; border-radius: 14px; font-weight: 700;
     opacity: 0; pointer-events: none; transition: all .2s; z-index: 30; white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -301,85 +270,77 @@
 </head>
 <body>
 
-<header>
+<header class="top">
   <div class="brand">
     <div class="brand-mark">★</div>
-    <span class="brand-name">대기 접수</span>
   </div>
-  <span class="wait-pill">대기 <b id="hdWait">0</b>팀</span>
-  <span class="clock" id="clock">--:--</span>
-  <div class="seg" id="seg">
-    <button class="on" data-view="kiosk">접수</button>
-    <button data-view="staff">현황</button>
+  <div class="top-right">
+    <span class="wait-chip"><i></i>대기 <b id="hdWait">0</b></span>
+    <button class="icon-top" id="viewBtn" aria-label="접수 현황">
+      <svg id="viewIco" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    </button>
   </div>
 </header>
 
 <div class="js-warn" id="jsWarn">
-  <b>지금 화면에서는 프로그램이 동작하지 않습니다.</b>
-  파일 앱·메신저 미리보기에서는 접수·저장이 되지 않습니다. Safari·Chrome 같은 브라우저에서 열어 주세요.
+  <b>지금 화면에서는 동작하지 않습니다.</b> Safari·Chrome 같은 브라우저에서 열어 주세요.
 </div>
 
 <!-- ───────── 고객 접수 ───────── -->
 <div class="view on" id="view-kiosk">
   <div class="kiosk">
-    <section class="panel">
-      <h2 class="q"><span class="step">1</span>몇 분이 오셨나요?</h2>
+    <section class="blk-people">
+      <h2 class="lbl">인원</h2>
       <div class="people" id="people">
-        <button class="pbtn on" data-people="1">1<small>명</small></button>
-        <button class="pbtn" data-people="2">2<small>명</small></button>
-        <button class="pbtn" data-people="3">3<small>명</small></button>
-        <button class="pbtn" data-people="4">4<small>명</small></button>
-        <button class="pbtn" data-people="5">5<small>명</small></button>
-        <button class="pbtn" data-people="more">6<small>명+</small></button>
+        <button class="pbtn on" data-people="1">1</button>
+        <button class="pbtn" data-people="2">2</button>
+        <button class="pbtn" data-people="3">3</button>
+        <button class="pbtn" data-people="4">4</button>
+        <button class="pbtn" data-people="5">5</button>
+        <button class="pbtn" data-people="more">6+</button>
       </div>
-      <div class="more-stepper" id="moreStepper">
-        <button class="round" data-more="-1" aria-label="줄이기">−</button>
-        <div class="more-value"><span id="moreValue">6</span><small>명</small></div>
-        <button class="round" data-more="1" aria-label="늘리기">+</button>
+      <div class="more" id="more">
+        <button class="round" data-more="-1" aria-label="줄이기"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <span class="more-val"><span id="moreVal">6</span>명</span>
+        <button class="round" data-more="1" aria-label="늘리기"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
       </div>
     </section>
 
-    <section class="panel">
-      <h2 class="q"><span class="step">2</span>어떤 업무로 오셨나요?</h2>
+    <section class="blk-purpose">
+      <h2 class="lbl">업무</h2>
       <div class="tiles" id="tiles">
-        <button class="tile" data-p="입출금"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg>입출금</button>
-        <button class="tile" data-p="예금·적금"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>예금·적금</button>
-        <button class="tile" data-p="대출 상담"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>대출 상담</button>
-        <button class="tile" data-p="카드"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>카드</button>
-        <button class="tile" data-p="외환·송금"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg>외환·송금</button>
-        <button class="tile" data-p="기타"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="16" cy="12" r=".8"/></svg>기타</button>
+        <button class="tile" data-p="입출금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span>입출금</button>
+        <button class="tile" data-p="예금·적금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span>예적금</button>
+        <button class="tile" data-p="대출 상담"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>대출</button>
+        <button class="tile" data-p="카드"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></span>카드</button>
+        <button class="tile" data-p="외환·송금"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></span>외환</button>
+        <button class="tile" data-p="기타"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg></span>기타</button>
       </div>
-      <div class="etc-wrap" id="etcWrap">
-        <input class="input" id="purposeEtc" placeholder="어떤 업무인지 적어 주세요 (선택)" maxlength="40" enterkeyhint="done">
-        <div class="hint">적지 않아도 접수할 수 있어요.</div>
+      <div class="etc" id="etc">
+        <input class="input" id="purposeEtc" placeholder="내용 입력 (선택)" maxlength="40" enterkeyhint="done">
       </div>
     </section>
   </div>
 
-  <div class="submit-bar">
-    <div class="submit-inner">
-      <div class="summary">
-        <div class="summary-label">선택한 내용</div>
-        <div class="summary-text empty" id="summary">업무를 선택해 주세요</div>
-      </div>
-      <button class="go" id="go" disabled>번호표 받기</button>
-    </div>
+  <div class="cta-wrap">
+    <button class="cta" id="go" disabled>번호표 받기</button>
   </div>
 </div>
 
-<!-- ───────── 접수 현황 (직원) ───────── -->
+<!-- ───────── 접수 현황 ───────── -->
 <div class="view" id="view-staff">
   <div class="staff">
+    <h2 class="staff-title">접수 현황</h2>
     <div class="stats">
-      <div class="stat accent"><div class="stat-label">대기 중</div><div class="stat-value" id="stWait">0<small>팀</small></div></div>
-      <div class="stat"><div class="stat-label">처리 완료</div><div class="stat-value" id="stDone">0<small>팀</small></div></div>
+      <div class="stat accent"><div class="stat-label">대기</div><div class="stat-value" id="stWait">0<small>팀</small></div></div>
+      <div class="stat"><div class="stat-label">완료</div><div class="stat-value" id="stDone">0<small>팀</small></div></div>
       <div class="stat"><div class="stat-label">오늘 접수</div><div class="stat-value" id="stTotal">0<small>팀</small></div></div>
       <div class="stat"><div class="stat-label">방문 인원</div><div class="stat-value" id="stPeople">0<small>명</small></div></div>
     </div>
 
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">오늘 접수 목록</h2>
+        <h3 class="card-title">오늘 목록</h3>
         <div class="tabs" id="tabs">
           <button class="tab on" data-filter="all">전체</button>
           <button class="tab" data-filter="wait">대기</button>
@@ -388,17 +349,17 @@
       </div>
       <div class="card-body">
         <div id="list"></div>
-        <div class="empty" id="empty"><b>접수 내역이 없습니다</b></div>
+        <div class="empty" id="empty">접수 내역이 없습니다</div>
       </div>
     </section>
 
     <section class="card">
-      <div class="card-head"><h2 class="card-title">엑셀(CSV) 내보내기</h2></div>
+      <div class="card-head"><h3 class="card-title">CSV 내보내기</h3></div>
       <div class="card-body export">
         <input type="date" class="input" id="exportDate">
         <button class="btn btn-dark" id="exportBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-          CSV 다운로드
+          다운로드
         </button>
         <div class="export-hint" id="exportHint"></div>
       </div>
@@ -412,7 +373,6 @@
     <div class="ticket-top">
       <div class="ticket-label">대기번호</div>
       <div class="ticket-no" id="tNo">001</div>
-      <div class="ticket-time" id="tTime"></div>
     </div>
     <div class="ticket-body">
       <div class="ticket-ahead" id="tAhead"></div>
@@ -425,26 +385,26 @@
 <!-- 수정 -->
 <div class="backdrop" id="editModal">
   <div class="sheet">
-    <h3>접수 수정 <span id="editNo" style="color:var(--yellow-deep)"></span></h3>
+    <h3>수정 <span id="editNo" style="color:var(--yellow-deep)"></span></h3>
     <div class="field">
-      <p class="sheet-label">인원수</p>
+      <p class="sheet-label">인원</p>
       <div class="stepper">
-        <button class="round" data-estep="-1">−</button>
-        <div class="more-value"><span id="ePeople">1</span><small>명</small></div>
-        <button class="round" data-estep="1">+</button>
+        <button class="round" data-estep="-1"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <span class="more-val"><span id="ePeople">1</span>명</span>
+        <button class="round" data-estep="1"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
       </div>
     </div>
     <div class="field">
-      <p class="sheet-label">방문 목적</p>
+      <p class="sheet-label">업무</p>
       <div class="chips" id="eChips">
         <button class="chip" data-p="입출금">입출금</button>
-        <button class="chip" data-p="예금·적금">예금·적금</button>
-        <button class="chip" data-p="대출 상담">대출 상담</button>
+        <button class="chip" data-p="예금·적금">예적금</button>
+        <button class="chip" data-p="대출 상담">대출</button>
         <button class="chip" data-p="카드">카드</button>
-        <button class="chip" data-p="외환·송금">외환·송금</button>
+        <button class="chip" data-p="외환·송금">외환</button>
         <button class="chip" data-p="기타">기타</button>
       </div>
-      <div class="etc-wrap" id="eEtcWrap">
+      <div class="etc" id="eEtc">
         <input class="input" id="ePurposeEtc" placeholder="기타 내용 (선택)" maxlength="40">
       </div>
     </div>
@@ -458,7 +418,7 @@
 <!-- 삭제 -->
 <div class="backdrop" id="delModal">
   <div class="sheet">
-    <h3>접수 삭제</h3>
+    <h3>삭제할까요?</h3>
     <p class="confirm-text" id="delText"></p>
     <div class="sheet-foot">
       <button class="btn btn-ghost" data-close>취소</button>
@@ -471,7 +431,7 @@
 
 <script>
 (() => {
-  // index.html 과 같은 저장소 키를 써서 접수 데이터를 공유한다
+  // web.html 과 같은 저장소 키를 써서 접수 데이터를 공유한다
   const KEY_ENTRIES = 'bankQueue.entries.v1';
   const KEY_DRAFT = 'bankQueue.kiosk.draft.v1';
   const KEY_UI = 'bankQueue.kiosk.ui.v1';
@@ -498,7 +458,7 @@
   const todayList = () => entries.filter((e) => e.date === dateKey()).sort((a, b) => a.no - b.no);
   const nextNo = () => todayList().reduce((m, e) => Math.max(m, e.no), 0) + 1;
 
-  // ── 고객 접수: 상태 (탭할 때마다 즉시 저장) ──
+  // ── 고객 접수: 탭할 때마다 즉시 저장 ──
   const DEFAULT = { people: 1, purpose: '', purposeEtc: '' };
   let st = Object.assign({}, DEFAULT, load(KEY_DRAFT, {}));
   st.people = clamp(st.people);
@@ -509,20 +469,11 @@
     document.querySelectorAll('.pbtn').forEach((b) => {
       b.classList.toggle('on', b.dataset.people === 'more' ? more : +b.dataset.people === st.people);
     });
-    $('moreStepper').classList.toggle('show', more);
-    $('moreValue').textContent = st.people;
+    $('more').classList.toggle('show', more);
+    $('moreVal').textContent = st.people;
     document.querySelectorAll('#tiles .tile').forEach((t) => t.classList.toggle('on', t.dataset.p === st.purpose));
-    $('etcWrap').classList.toggle('show', st.purpose === '기타');
+    $('etc').classList.toggle('show', st.purpose === '기타');
     if ($('purposeEtc').value !== st.purposeEtc) $('purposeEtc').value = st.purposeEtc;
-
-    const s = $('summary');
-    if (st.purpose) {
-      s.textContent = `${st.people}명 · ${purposeText(st)}`;
-      s.classList.remove('empty');
-    } else {
-      s.textContent = '업무를 선택해 주세요';
-      s.classList.add('empty');
-    }
     $('go').disabled = !st.purpose;
   }
 
@@ -531,7 +482,7 @@
     st.people = b.dataset.people === 'more' ? Math.max(6, st.people) : +b.dataset.people;
     saveDraft(); renderKiosk();
   });
-  $('moreStepper').addEventListener('click', (ev) => {
+  $('more').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-more]'); if (!b) return;
     st.people = clamp(st.people + +b.dataset.more);
     saveDraft(); renderKiosk();
@@ -542,7 +493,7 @@
     if (st.purpose !== '기타') st.purposeEtc = '';
     saveDraft(); renderKiosk();
   });
-  $('purposeEtc').addEventListener('input', () => { st.purposeEtc = $('purposeEtc').value; saveDraft(); renderKiosk(); });
+  $('purposeEtc').addEventListener('input', () => { st.purposeEtc = $('purposeEtc').value; saveDraft(); });
   $('purposeEtc').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('purposeEtc').blur(); });
 
   $('go').addEventListener('click', () => {
@@ -573,29 +524,32 @@
   let ticketTimer;
   function showTicket(e, ahead) {
     $('tNo').textContent = pad(e.no, 3);
-    $('tTime').textContent = `${hm(e.time)} 접수`;
-    $('tAhead').innerHTML = ahead ? `앞에 <b>${ahead}</b>팀이 기다리고 있어요` : '곧 안내해 드릴게요';
-    $('tInfo').textContent = `${e.people}명 · ${purposeText(e)}`;
+    $('tAhead').innerHTML = ahead ? `앞 대기 <b>${ahead}</b>팀` : '곧 안내해 드립니다';
+    $('tInfo').textContent = `${e.people}명 · ${purposeText(e)} · ${hm(e.time)}`;
     $('ticket').classList.add('show');
     let left = TICKET_SECONDS;
-    const tickBtn = () => { $('tOk').textContent = `확인 (${left})`; };
-    tickBtn();
+    const label = () => { $('tOk').textContent = `확인 ${left}`; };
+    label();
     clearInterval(ticketTimer);
-    ticketTimer = setInterval(() => { left -= 1; if (left <= 0) closeTicket(); else tickBtn(); }, 1000);
+    ticketTimer = setInterval(() => { left -= 1; if (left <= 0) closeTicket(); else label(); }, 1000);
   }
   function closeTicket() { clearInterval(ticketTimer); $('ticket').classList.remove('show'); }
   $('tOk').addEventListener('click', closeTicket);
   $('ticket').addEventListener('click', (ev) => { if (ev.target === $('ticket')) closeTicket(); });
 
-  // ── 화면 전환 ──
+  // ── 화면 전환 (헤더 아이콘) ──
+  const ICO_LIST = '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>';
+  const ICO_CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
   function renderView() {
-    document.querySelectorAll('#seg button').forEach((b) => b.classList.toggle('on', b.dataset.view === ui.view));
-    $('view-kiosk').classList.toggle('on', ui.view === 'kiosk');
-    $('view-staff').classList.toggle('on', ui.view === 'staff');
+    const staff = ui.view === 'staff';
+    $('view-kiosk').classList.toggle('on', !staff);
+    $('view-staff').classList.toggle('on', staff);
+    $('viewIco').innerHTML = staff ? ICO_CLOSE : ICO_LIST;
+    $('viewBtn').setAttribute('aria-label', staff ? '접수 화면' : '접수 현황');
   }
-  $('seg').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button'); if (!b) return;
-    ui.view = b.dataset.view; saveUi(); renderView(); window.scrollTo(0, 0);
+  $('viewBtn').addEventListener('click', () => {
+    ui.view = ui.view === 'staff' ? 'kiosk' : 'staff';
+    saveUi(); renderView(); window.scrollTo(0, 0);
   });
 
   // ── 접수 현황 ──
@@ -620,14 +574,14 @@
         <span class="no-badge">${pad(e.no, 3)}</span>
         <div>
           <div class="row-purpose">${esc(purposeText(e))}</div>
-          <div class="row-meta">${hm(e.time)} 접수 · ${e.people}명${e.done && e.doneAt ? ` · ${hm(e.doneAt)} 완료` : ''}</div>
+          <div class="row-meta">${hm(e.time)} · ${e.people}명${e.done && e.doneAt ? ` · ${hm(e.doneAt)} 완료` : ''}</div>
         </div>
         <div class="row-actions">
           <button class="icon-btn" data-act="edit" aria-label="수정">${ICON_EDIT}</button>
-          <button class="icon-btn del" data-act="del" aria-label="삭제">${ICON_DEL}</button>
+          <button class="icon-btn" data-act="del" aria-label="삭제">${ICON_DEL}</button>
         </div>
       </div>`).join('');
-    $('empty').innerHTML = list.length ? `<b>${ui.filter === 'done' ? '완료된' : '대기 중인'} 접수가 없습니다</b>` : '<b>접수 내역이 없습니다</b>';
+    $('empty').textContent = list.length ? `${ui.filter === 'done' ? '완료된' : '대기 중인'} 접수가 없습니다` : '접수 내역이 없습니다';
     $('empty').style.display = shown.length ? 'none' : 'block';
     updateExportHint();
   }
@@ -651,13 +605,13 @@
   function renderEdit() {
     $('ePeople').textContent = ed.people;
     document.querySelectorAll('#eChips .chip').forEach((c) => c.classList.toggle('on', c.dataset.p === ed.purpose));
-    $('eEtcWrap').classList.toggle('show', ed.purpose === '기타');
+    $('eEtc').classList.toggle('show', ed.purpose === '기타');
   }
   function openEdit(e) {
     editing = e;
-    ed = { people: e.people, purpose: e.purpose, purposeEtc: e.purposeEtc || '' };
+    ed = { people: e.people, purpose: e.purpose };
     $('editNo').textContent = pad(e.no, 3);
-    $('ePurposeEtc').value = ed.purposeEtc;
+    $('ePurposeEtc').value = e.purposeEtc || '';
     renderEdit(); show('editModal');
   }
   document.querySelectorAll('[data-estep]').forEach((b) => b.addEventListener('click', () => { ed.people = clamp(ed.people + +b.dataset.estep); renderEdit(); }));
@@ -674,7 +628,7 @@
   let deleting = null;
   function openDel(e) {
     deleting = e;
-    $('delText').innerHTML = `대기번호 <b>${pad(e.no, 3)}</b> (${esc(purposeText(e))} · ${e.people}명) 접수를 삭제할까요?<br><span style="color:var(--gray-5);font-size:14px">삭제한 내역은 되돌릴 수 없습니다.</span>`;
+    $('delText').innerHTML = `<b>${pad(e.no, 3)}</b> · ${esc(purposeText(e))} · ${e.people}명<br><span style="color:var(--muted);font-size:14px">삭제하면 되돌릴 수 없습니다.</span>`;
     show('delModal');
   }
   $('delOk').addEventListener('click', () => {
@@ -697,7 +651,7 @@
   function updateExportHint() {
     const d = $('exportDate').value;
     const n = entries.filter((e) => e.date === d).length;
-    $('exportHint').textContent = d ? `${d} 접수 ${n}건을 엑셀에서 바로 열 수 있는 CSV로 저장합니다.` : '날짜를 선택하세요.';
+    $('exportHint').textContent = d ? `${d} · ${n}건` : '날짜를 선택하세요';
   }
   $('exportDate').addEventListener('change', updateExportHint);
   $('exportBtn').addEventListener('click', () => {
@@ -724,12 +678,9 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
   }
 
-  // ── 시계 · 자정 갱신 · 다른 탭 동기화 ──
+  // ── 자정 갱신 · 다른 탭 동기화 ──
   let lastDay = dateKey();
-  function tick() {
-    $('clock').textContent = hm(new Date().toISOString());
-    if (lastDay !== dateKey()) { lastDay = dateKey(); renderAll(); }
-  }
+  setInterval(() => { if (lastDay !== dateKey()) { lastDay = dateKey(); renderAll(); } }, 30000);
   window.addEventListener('storage', (ev) => {
     if (ev.key === KEY_ENTRIES) { entries = load(KEY_ENTRIES, []); renderAll(); }
   });
@@ -741,7 +692,6 @@
   $('exportDate').value = dateKey();
   renderView();
   renderAll();
-  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
